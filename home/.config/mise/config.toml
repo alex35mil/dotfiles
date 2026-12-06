@@ -335,6 +335,13 @@ run_at_load = true
 stdout_path = "~/Library/Logs/container-start.log"
 stderr_path = "~/Library/Logs/container-start.log"
 
+# SSH agent: it starts empty after every restart, and sandboxed Git can't read private keys,
+# so load the keys at each login using the passphrases stored in the Keychain.
+[bootstrap.macos.launchd.agents.ssh-add]
+program = "/usr/bin/ssh-add"
+args = ["--apple-load-keychain"]
+run_at_load = true
+
 # Neovide: building from main
 [tasks."apps:neovide"]
 description = "Build and install Neovide from the existing local source checkout"

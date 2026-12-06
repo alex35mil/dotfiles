@@ -5,7 +5,7 @@
 ########################
 # 1. Install Mise if missing and add Mise and Homebrew to PATH.
 # 2. Create the dotfile symlinks declared in the repository's mise.toml.
-# 3. Ensure declared packages, repos, macOS preferences, and Mise tools.
+# 3. Ensure declared packages, repos, macOS preferences, LaunchAgents, and Mise tools.
 #    Mise uses the tool lockfiles; existing matching repos are left unchanged.
 #    Check developer tools before installing packages and applying the remaining setup.
 # 4. Copy the Unicode Hex Input keyboard layout when missing or changed.
@@ -87,7 +87,7 @@ esac
 # Reconcile declared state without upgrades, repo updates, or local project builds.
 echo
 echo "🛠   Applying Mise setup..."
-"$MISE" --cd "$DOTFILES" bootstrap --yes --skip-dirty --only packages,repos,macos-defaults,tools
+"$MISE" --cd "$DOTFILES" bootstrap --yes --skip-dirty --only packages,repos,macos-defaults,macos-launchd-agents,tools
 # Activate saved input preferences in the running session.
 # Private, undocumented Apple utility; recheck compatibility after macOS upgrades.
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
