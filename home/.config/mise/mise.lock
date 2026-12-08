@@ -284,6 +284,70 @@ conda_deps = [
     "zstd-1.5.7-hf451053_7",
 ]
 
+[[tools."conda:poppler"]]
+version = "26.12.0"
+backend = "conda:poppler"
+specifiers = ["26.12.0"]
+
+[tools."conda:poppler".options]
+channel = "conda-forge"
+
+[tools."conda:poppler"."platforms.macos-arm64"]
+checksum = "sha256:b4721d81338749c717aecfe49446fafa44b4e66c2a040323fc65d744f7054b7a"
+url = "https://conda.anaconda.org/conda-forge/osx-arm64/poppler-26.12.0-h2dedfc4_1.conda"
+conda_deps = [
+    "nss-3.118-h1c710a3_0",
+    "nspr-4.41-hfdc29e8_0",
+    "libpng-1.6.59-hf5e6511_0",
+    "libjpeg-turbo-3.2.1-hb001647_0",
+    "libharfbuzz-15.2.0-h3aa0ed0_0",
+    "libglib-2.90.2-h082bad5_0",
+    "libfreetype6-2.15.0-h2127bc0_0",
+    "libfreetype-2.15.0-hce30654_0",
+    "lcms2-2.20-hce41798_0",
+    "fonts-conda-ecosystem-1-0",
+    "fontconfig-2.18.4-he47a414_0",
+    "pcre2-10.49-he63d830_0",
+    "cairo-1.18.6-hf699903_2",
+    "libbrotlicommon-1.2.1-h1dcdb26_1",
+    "libbrotlidec-1.2.1-h5295a6a_1",
+    "libcurl-8.23.0-h287a035_1",
+    "zstd-1.6.0-hc9dc16f_0",
+    "openssl-4.1.1-hbc83236_0",
+    "libssh2-1.11.1-h71ff832_3",
+    "libnghttp2-1.71.0-h94f6461_1",
+    "krb5-1.22.3-h323d0d9_1",
+    "c-ares-1.34.9-h74c22ad_0",
+    "libedit-3.1.20260512-pl5321h26f1114_0",
+    "libintl-1.0-hae62183_1",
+    "libzlib-1.3.2-hd9a3630_4",
+    "libcxx-23.1.7-hc645fd0_0",
+    "libiconv-1.18-he4c29f2_3",
+    "libtiff-4.7.2-h9c541d4_4",
+    "libdeflate-1.27-h62135d0_0",
+    "lerc-4.3.0-h0699d0c_0",
+    "openjpeg-2.5.4-h4d1e80c_2",
+    "poppler-data-0.4.12-hd8ed1ab_0",
+    "libexpat-2.11.0-h367fcd6_0",
+    "icu-79.1-py311h7f96da7_0",
+    "libpsl-0.23.1-h08d577c_2",
+    "pixman-0.46.4-h784d473_3",
+    "fonts-conda-forge-1-hc364b38_1",
+    "font-ttf-dejavu-sans-mono-2.37-hab24e00_0",
+    "libffi-3.7.0-h47dc5ef_1",
+    "graphite2-1.3.15-h784d473_1",
+    "liblzma-5.8.5-hd9a3630_0",
+    "libwebp-base-1.6.0-h202fb40_1",
+    "libsqlite-3.55.0-he18a9e5_0",
+    "font-ttf-ubuntu-0.83-h77eed37_4",
+    "font-ttf-inconsolata-3.000-h77eed37_0",
+    "font-ttf-source-code-pro-2.038-h77eed37_0",
+    "libev-4.33-h1a92334_3",
+    "ca-certificates-2026.11.20-hbd8a1cb_0",
+    "bzip2-1.0.8-h4e30115_10",
+    "ncurses-6.6-he64c551_1",
+]
+
 [[tools."conda:pstree"]]
 version = "2.39"
 backend = "conda:pstree"
