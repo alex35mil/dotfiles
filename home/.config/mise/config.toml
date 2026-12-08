@@ -24,7 +24,7 @@ claude-code = "2.1.309"
 "conda:wget" = "1.25.0"
 direnv = "2.37.1"
 fd = "10.4.2"
-fnox = { version = "1.50.0", workflow = "release.yml" }
+fnox = { version = "1.52.0", workflow = "release.yml" }
 fzf = "0.73.1"
 gh = "2.105.0"
 hostctl = "1.1.4"
