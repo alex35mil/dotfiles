@@ -1,4 +1,6 @@
 roots = ["~/Projects"]
+keep_awake = true
+favorites = []
 
 [debugging]
 log_level = "debug"

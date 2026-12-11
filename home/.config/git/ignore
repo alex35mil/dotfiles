@@ -8,5 +8,5 @@ neovide_backtraces.log
 fnox.local.toml
 mise.local.toml
 mise.local.lock
-.nono.local.json
+config.host.local.toml
 **/.agents/*.local.json

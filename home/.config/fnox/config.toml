@@ -1,3 +1,6 @@
+[daemon]
+enabled = true
+
 [providers.keychain]
 type = "keychain"
 service = "fnox"
@@ -17,6 +20,7 @@ CONTEXT7_API_KEY = { provider = "op", value = "op://Agent/personal-context7-api-
 
 [proxy]
 egress = "permissive"
+allow_private = ["198.18.0.0/15"]
 
 [[proxy.rules]]
 secret = "CLAUDE_CODE_OAUTH_TOKEN"

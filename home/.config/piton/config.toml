@@ -1,3 +1,6 @@
+[models]
+titles = "claude-code/claude-haiku-5-5:off"
+
 [sandbox]
 presets = [
     "mise",
