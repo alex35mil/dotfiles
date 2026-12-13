@@ -3,7 +3,15 @@ NVLTOML = {
         "neovim/nvim-lspconfig",
         opts = {
             tools = {
-                taplo = { lsp = true },
+                tombi = {
+                    lsp = {
+                        settings = {
+                            tombi = {
+                                ["toml-version"] = "v1.1.0",
+                            },
+                        },
+                    },
+                },
             },
         },
     },
