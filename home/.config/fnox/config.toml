@@ -11,6 +11,7 @@ token = { secret = "OP_AGENT_SERVICE_ACCOUNT_TOKEN" }
 
 [secrets]
 OP_AGENT_SERVICE_ACCOUNT_TOKEN= { provider = "keychain", value = "OP_AGENT_SERVICE_ACCOUNT_TOKEN", env = false }
+ANTHROPIC_API_KEY = { provider = "op", value = "op://Agent/personal-claude-api-token/credential", env = false }
 CLAUDE_CODE_OAUTH_TOKEN = { provider = "op", value = "op://Agent/personal-claude-token/credential", env = false }
 GITHUB_PERSONAL_ACCESS_TOKEN = { provider = "op", value = "op://Agent/personal-github-token/credential", env = "exec" }
 GH_TOKEN = { provider = "op", value = "op://Agent/personal-github-token/credential", env = false }
@@ -21,6 +22,19 @@ CONTEXT7_API_KEY = { provider = "op", value = "op://Agent/personal-context7-api-
 [proxy]
 egress = "permissive"
 allow_private = ["198.18.0.0/15"]
+max_body_bytes = 134217728   # 128 MiB: Anthropic's Messages limit
+
+[[proxy.rules]]
+secret = "ANTHROPIC_API_KEY"
+domain = "api.anthropic.com"
+header = "authorization"
+placeholder = "sk-ant-api01-pitonplaceholder0000000000000000000000000000000000000000000000000000000000000000000000000000"
+
+[[proxy.rules]]
+secret = "ANTHROPIC_API_KEY"
+domain = "api.anthropic.com"
+header = "x-api-key"
+placeholder = "sk-ant-api01-pitonplaceholder0000000000000000000000000000000000000000000000000000000000000000000000000000"
 
 [[proxy.rules]]
 secret = "CLAUDE_CODE_OAUTH_TOKEN"
