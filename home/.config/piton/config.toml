@@ -1,5 +1,21 @@
-[models]
-titles = "claude-code/claude-haiku-5-5:off"
+[sessions.defaults]
+models = "anthropic"
+
+[sessions.permissions]
+start_by_agent = "allow"
+
+[models.profiles]
+openai = {
+    main = "openai-codex/gpt-6.3-astra:high",
+    reviewer = "@main",
+    titles = "openai-codex/gpt-6-luna:off",
+}
+
+anthropic = {
+    main = "claude-code/claude-opus-5-5:high",
+    reviewer = "@main",
+    titles = "claude-code/claude-haiku-5-5:off",
+}
 
 [sandbox]
 presets = [
