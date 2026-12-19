@@ -318,6 +318,7 @@ value = { enabled = false, value = { parameters = [32, 49, 1179648], type = "sta
 "brew-cask:tailscale-app" = "latest"
 "brew-cask:telegram" = "latest"
 "brew-cask:tourbox-console" = "latest"
+"brew-cask:vivaldi" = "latest"
 "brew-cask:whatsapp" = "latest"
 "brew-cask:yosei" = "latest"
 "brew-cask:zoom" = "latest"
