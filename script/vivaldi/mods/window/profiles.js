@@ -11,7 +11,7 @@
 // document.
 
 (() => {
-    const keys = window.windowModsConfig?.profiles ?? {};
+    const keys = window.modsConfig?.profiles ?? {};
     // Vivaldi removes the `vivaldi` global after the UI loads: keep references.
     const api = window.vivaldi;
     const lastError = () => window.chrome?.runtime?.lastError?.message;

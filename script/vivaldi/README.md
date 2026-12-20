@@ -15,35 +15,39 @@ A setting changed in one profile is copied to the others. Lists in the script:
 - `PINNED`: values every profile always gets (`barVisible: false`).
 - `IGNORED`: values each profile keeps for itself (layout timestamps, counters).
 
-## Window mods
+## Mods
 
-JS mods for Vivaldi's UI, loaded by `window.html` inside the app.
+JS mods for Vivaldi's UI, loaded by its pages inside the app. Each folder in `mods/` is named after its page:
 
-- `quick-commands.js`: ⌘W closes Quick Commands when it's open.
-- `profiles.js`: ⌘1…⌘9 switch to a profile, mapped in `window-mods/profiles.local.json` (not committed):
+- `window/` (`window.html`, one per window): the window's UI and keys.
+  - `quick-commands.js`: ⌘W closes Quick Commands when it's open.
+  - `profiles.js`: ⌘1…⌘9 switch to a profile, mapped in `mods/window/profiles.local.json` (not committed):
 
-  ```json
-  { "1": "Personal", "2": "Work" }
-  ```
+    ```json
+    { "1": "Personal", "2": "Work" }
+    ```
+
+- `main/` (`main.html`, one for the browser): Vivaldi's UI code and stores.
+  - `quick-commands.js`: Quick Commands lists open tabs by recent use, without the active tab, and no bookmark folders.
 
 ```sh
-script/vivaldi/window-mods.sh install   # then restart Vivaldi
-script/vivaldi/window-mods.sh status
-script/vivaldi/window-mods.sh uninstall
+script/vivaldi/mods.sh install   # then restart Vivaldi
+script/vivaldi/mods.sh status
+script/vivaldi/mods.sh uninstall
 ```
 
 Run `install` again after changing a mod or its `.local.json`.
 
 ### After Vivaldi updates
 
-Updates replace `window.html`. A Keyboard Maestro macro puts the mods back:
+Updates replace the pages. A Keyboard Maestro macro puts the mods back:
 
 - Triggers: folder `/Applications/Vivaldi.app/Contents/Frameworks/Vivaldi Framework.framework/Versions` adds an item; at engine launch.
-- Action: Execute Shell Script `/bin/bash ~/Projects/personal/configs/dotfiles/script/vivaldi/window-mods.sh ensure`.
+- Action: Execute Shell Script `/bin/bash ~/Projects/personal/configs/dotfiles/script/vivaldi/mods.sh ensure`.
 - Allow Keyboard Maestro Engine in Privacy & Security → App Management.
 
 `ensure` reinstalls only when needed and then asks to restart Vivaldi.
 
 ### Debugging
 
-`vivaldi://inspect/#apps` → inspect `window.html`. Mods log warnings prefixed with their name, such as `[profiles]`.
+`vivaldi://inspect/#apps` → inspect `window.html` or `main.html`. Mods log warnings prefixed with their name, such as `[profiles]`.
