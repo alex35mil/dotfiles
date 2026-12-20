@@ -7,3 +7,4 @@ home/.config/karabiner/automatic_backups/
 /script/font/patched/**/*
 !/script/font/original/**/.gitkeep
 !/script/font/patched/**/.gitkeep
+/script/vivaldi/window-mods/*.local.json
