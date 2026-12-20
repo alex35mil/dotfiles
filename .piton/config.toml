@@ -1,2 +1,5 @@
+[workflows]
+enabled = false
+
 [sessions.defaults]
 checkout = "source"
