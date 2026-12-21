@@ -277,6 +277,7 @@ value = { enabled = false, value = { parameters = [32, 49, 1179648], type = "sta
 "mas:361304891" = "latest" # Numbers
 "mas:361309726" = "latest" # Pages
 "mas:1291898086" = "latest" # Toggl Track
+"mas:1607635845" = "latest" # Velja
 
 # Direct
 "brew-cask:1password" = "latest"
