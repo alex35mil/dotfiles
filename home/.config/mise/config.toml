@@ -88,6 +88,7 @@ AppleTemperatureUnit = "Celsius"
 AppleICUForce24HourTime = true
 AppleIconAppearanceTheme = "RegularDark"
 AppleShowAllExtensions = true
+AppleShowScrollBars = "WhenScrolling"
 AppleKeyboardUIMode = 2
 _HIHideMenuBar = true
 AppleMenuBarVisibleInFullscreen = false
