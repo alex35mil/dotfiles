@@ -39,6 +39,7 @@ SETTINGS='[
   "vivaldi.keyboard",
   "vivaldi.webpages",
   "vivaldi.layouts",
+  "vivaldi.appearance.css_ui_mods_directory",
   "webkit.webprefs",
   "intl.selected_languages",
   "spellcheck.dictionaries"

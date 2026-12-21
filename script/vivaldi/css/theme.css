@@ -1,0 +1,91 @@
+/*
+ * Window background: an Arc-like gradient instead of the theme's window color.
+ * Vivaldi sets #browser's background inline from the theme (Background tab),
+ * so this needs !important. With the UI hidden, it's the frame around the page.
+ */
+#browser {
+  /* Arc's frame: a near-neutral dark grey, faintly purple along the top. */
+  --windowBackground:
+    linear-gradient(to bottom, #261f2e 0%, transparent 35%),
+    #1d1e23;
+  background: var(--windowBackground) !important;
+  background-attachment: fixed !important;
+}
+
+/*
+ * The page's rounded corners: Vivaldi paints the corners outside the radius
+ * with the theme's window color, through #webpage-stack's ::after (masked to
+ * the corners). Paint them with the same gradient, fixed to the window so it
+ * lines up with #browser's.
+ */
+#webpage-stack::after {
+  background: var(--windowBackground) !important;
+  background-attachment: fixed !important;
+}
+
+/*
+ * The tab bar sits on #browser: make it see-through so the gradient shows.
+ * Vivaldi paints it with --colorTabBar (from the theme's coloring mode).
+ */
+#browser #header,
+#browser .tabbar-wrapper,
+#browser #tabs-tabbar-container {
+  background: transparent !important;
+}
+
+/*
+ * Auto-hidden bars float over the page, so they can't be see-through: paint
+ * them with the same gradient, fixed to the window so it lines up.
+ */
+#browser .auto-hide-wrapper {
+  background: var(--windowBackground) !important;
+  background-attachment: fixed !important;
+}
+
+/*
+ * Tabs: translucent like Arc's, so the gradient shows through. Vivaldi fills
+ * the active tab with the theme's accent, inactive tabs with a darker shade of
+ * the theme's background, and rounds tabs with --currentRadius.
+ */
+#browser {
+  --controlRadius: 4px;
+}
+#browser .tabbar-wrapper {
+  --currentRadius: var(--controlRadius);
+}
+#browser .tab-position .tab:not(.active) {
+  background-color: transparent !important;
+}
+#browser .tab-position .tab.active {
+  background-color: rgb(255 255 255 / 0.12) !important;
+  color: var(--colorFg) !important;
+}
+#browser .tab-position .tab:not(.active):hover {
+  background-color: rgb(255 255 255 / 0.06) !important;
+}
+
+/*
+ * Tab text: 1px bigger than Vivaldi's 13px, with more room at the sides and
+ * between the icon and the title.
+ */
+#browser .tab-position .tab {
+  font-size: 14px;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+#browser .tab-position .tab .title {
+  line-height: 14px;
+  padding-left: 12px;
+}
+
+/*
+ * Address field: Vivaldi fills it with --colorBgIntense, which barely differs
+ * from the gradient. A translucent white keeps it visible on any background.
+ */
+#browser .UrlBar-AddressField {
+  background-color: rgb(255 255 255 / 0.08) !important;
+  border-radius: var(--controlRadius) !important;
+}
+#browser .UrlBar-AddressField:focus-within {
+  background-color: rgb(255 255 255 / 0.12) !important;
+}

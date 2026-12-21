@@ -15,6 +15,18 @@ A setting changed in one profile is copied to the others. Lists in the script:
 - `PINNED`: values every profile always gets (`barVisible: false`).
 - `IGNORED`: values each profile keeps for itself (layout timestamps, counters).
 
+## CSS
+
+CSS for Vivaldi's UI, loaded by Vivaldi itself from `css/`, so updates don't affect it.
+
+- `theme.css`: an Arc-like gradient as the window background, translucent tabs and address field, roomier tabs.
+
+Setup:
+
+1. `vivaldi://experiments` → enable "Allow CSS modifications", restart.
+2. Settings → Appearance → Custom UI Modifications → select `script/vivaldi/css`. `profile-settings.sh sync` copies the folder to the other profiles.
+3. Restart Vivaldi after changing a file.
+
 ## Mods
 
 JS mods for Vivaldi's UI, loaded by its pages inside the app. Each folder in `mods/` is named after its page:
