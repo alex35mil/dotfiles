@@ -12,33 +12,7 @@
 // use them too. Any failure falls back to Vivaldi's own results.
 
 (() => {
-    // Vivaldi removes the `chrome` global after its UI loads: keep a reference.
-    const chrome = window.chrome;
-
-    // The window whose Quick Commands is open, or undefined.
-    function quickCommandsWindowId() {
-        for (const view of chrome.extension.getViews()) {
-            if (view.document.querySelector(".quick-command-search") !== null) return view.vivaldiWindowId;
-        }
-        return undefined;
-    }
-
-    // Vivaldi's UI is a webpack bundle: pushing a chunk hands back its require.
-    function webpackRequire() {
-        let require;
-        self.webpackChunkgapp_browser_react?.push([[Symbol("mods")], {}, (r) => (require = r)]);
-        return require;
-    }
-
-    // The store exporting method `name`, found by the method's definition.
-    function findStore(require, name, definition) {
-        for (const id of Object.keys(require.m)) {
-            if (!definition.test(require.m[id].toString())) continue;
-            const store = Object.values(require(id)).find((e) => typeof e?.[name] === "function");
-            if (store !== undefined) return store;
-        }
-        return undefined;
-    }
+    const { chrome, findObject, views, hasQuickCommands } = window.modsVivaldi;
 
     // Replaces store[name] with `change(result, windowId)` while Quick Commands
     // is open in window `windowId`.
@@ -47,7 +21,7 @@
         store[name] = function (...args) {
             const result = original.apply(this, args);
             try {
-                const windowId = quickCommandsWindowId();
+                const windowId = views().find(hasQuickCommands)?.vivaldiWindowId;
                 return windowId === undefined ? result : change(result, windowId, args);
             } catch (error) {
                 console.error(`[quick-commands] ${name} failed, keeping Vivaldi's result:`, error);
@@ -77,8 +51,8 @@
         chrome.tabs.onRemoved.addListener((tabId) => lastActive.delete(tabId));
     }
 
-    function sortTabs(require) {
-        const tabs = findStore(require, "filterPagesInAllWindows", /filterPagesInAllWindows\(\w+\)\{/);
+    function sortTabs() {
+        const tabs = findObject("filterPagesInAllWindows");
         if (tabs === undefined) {
             console.warn("[quick-commands] tab store not found: tabs keep Vivaldi's order");
             return;
@@ -96,8 +70,8 @@
 
     // Quick Commands lists bookmark folders by asking the bookmark store for
     // folders only; for bookmarks, it asks for bookmarks only.
-    function hideBookmarkFolders(require) {
-        const bookmarks = findStore(require, "getFilteredFlat", /getFilteredFlat\(\w+,\w+\)\{\w+=\w+\.toLowerCase\(\)/);
+    function hideBookmarkFolders() {
+        const bookmarks = findObject("getFilteredFlat", /getFilteredFlat\(\w+,\w+\)\{\w+=\w+\.toLowerCase\(\)/);
         if (bookmarks === undefined) {
             console.warn("[quick-commands] bookmark store not found: bookmark folders stay listed");
             return;
@@ -107,11 +81,6 @@
         );
     }
 
-    const require = webpackRequire();
-    if (require === undefined) {
-        console.warn("[quick-commands] Vivaldi's UI code not found: Quick Commands is unchanged");
-        return;
-    }
-    sortTabs(require);
-    hideBookmarkFolders(require);
+    sortTabs();
+    hideBookmarkFolders();
 })();

@@ -41,6 +41,11 @@ JS mods for Vivaldi's UI, loaded by its pages inside the app. Each folder in `mo
 
 - `main/` (`main.html`, one for the browser): Vivaldi's UI code and stores.
   - `quick-commands.js`: Quick Commands lists open tabs by recent use, without the active tab, and no bookmark folders.
+  - `split.js`: adds commands, with shortcuts set in Settings → Keyboard → Tab:
+    - "Open in Split" shows Quick Commands and opens the picked tab in a split, right of the current one.
+    - "Focus Next Split Pane" and "Focus Previous Split Pane".
+    - "Toggle Split Direction" switches between panes side by side and stacked.
+  - `_vivaldi.js`: access to Vivaldi's internals, shared by the mods above. Loads first, by its name.
 
 ```sh
 script/vivaldi/mods.sh install   # then restart Vivaldi
