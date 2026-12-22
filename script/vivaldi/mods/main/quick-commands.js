@@ -1,8 +1,9 @@
 // Quick Commands:
 // - Open tabs are listed by recent use, most recent first, without the active
 //   tab: it's the one you're switching from, so the first entry is the
-//   previous tab. Vivaldi still puts the current workspace's tabs first, then
-//   the current window's.
+//   previous tab. Opening a tab in the background counts as using it, so it
+//   comes first. Vivaldi still puts the current workspace's tabs first, then the
+//   current window's.
 // - No "Open All Bookmarks in Folder" section: bookmarks stay searchable, their
 //   folders don't show up.
 //
@@ -32,7 +33,8 @@
 
     // Tabs by recent use ------------------------------------------------------
 
-    // When each tab was last active, by tab ID (Vivaldi's page IDs are tab IDs).
+    // When each tab was last active, or opened if it never was, by tab ID
+    // (Vivaldi's page IDs are tab IDs).
     const lastActive = new Map();
 
     function trackTabs() {
@@ -40,6 +42,10 @@
             for (const tab of tabs) {
                 if (!lastActive.has(tab.id)) lastActive.set(tab.id, tab.lastAccessed ?? 0);
             }
+        });
+        // Tabs of a restored session are created too, with their old times.
+        chrome.tabs.onCreated.addListener((tab) => {
+            if (!lastActive.has(tab.id)) lastActive.set(tab.id, tab.lastAccessed || Date.now());
         });
         chrome.tabs.onActivated.addListener(({ tabId }) => lastActive.set(tabId, Date.now()));
         chrome.windows.onFocusChanged.addListener((windowId) => {

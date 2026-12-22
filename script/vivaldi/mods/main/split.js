@@ -1,6 +1,9 @@
-// Split commands. Their shortcuts are set in Settings > Keyboard > Tab.
+// Splits. The commands' shortcuts are set in Settings > Keyboard > Tab.
 //
-// "Open in Split" shows Quick Commands, then puts the picked tab (an open one,
+// ⌃↵ in Quick Commands opens the picked entry in a split, however Quick Commands
+// was opened. Vivaldi itself treats ⌃↵ there like ↵.
+//
+// "Open in Split" is for splitting with a plain ↵ or a click: it shows Quick Commands, then puts the picked tab (an open one,
 // or a new one for a URL or a search) to the right of the current tab. In a
 // split, the picked tab becomes one more pane, right of the current one. The
 // split is made after the pick, so closing Quick Commands without picking
@@ -36,13 +39,20 @@
     }
     const { tabs, dialogs, tilePages, addToTiling, removeFromTiling } = parts;
 
-    // Opens Quick Commands. Resolves to the ID of the tab it switches to, or
-    // undefined when it's closed without switching to a tab of this window.
-    function pickTab(view, sourceId) {
+    // Which key presses and clicks in Quick Commands pick an entry for a split.
+    const isAnyPick = (event) =>
+        event.type === "click" ? event.target.closest?.(".quick-command") != null : event.key === "Enter";
+    const isControlEnter = (event) =>
+        event.key === "Enter" && event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
+
+    // Watches Quick Commands, which is about to open. Resolves to the ID of the
+    // tab it switches to after a pick matching `isPick`, or undefined when it's
+    // closed without one, or without switching to a tab of this window.
+    function pickTab(view, sourceId, isPick) {
         const windowId = view.vivaldiWindowId;
         return new Promise((resolve) => {
             let open = false;
-            // Whether the last key or click in Quick Commands picked an entry.
+            // Whether the last key or click in Quick Commands was such a pick.
             let picked = false;
             let timer = setTimeout(finish, TIMEOUT_MS);
             const observer = new view.MutationObserver(onChange);
@@ -59,8 +69,7 @@
                 view.document.removeEventListener("click", onInput, true);
             }
             function onInput(event) {
-                picked =
-                    event.type === "click" ? event.target.closest?.(".quick-command") != null : event.key === "Enter";
+                picked = isPick(event);
             }
             function onChange() {
                 const wasOpen = open;
@@ -80,7 +89,6 @@
             view.document.addEventListener("click", onInput, true);
             observer.observe(view.document.body, { childList: true, subtree: true });
             chrome.tabs.onActivated.addListener(onActivated);
-            dialogs.showQuickCommand(windowId);
         });
     }
 
@@ -109,12 +117,12 @@
             .sort((a, b) => a.vivExtData.tiling.index - b.vivExtData.tiling.index);
     }
 
-    async function split(view) {
+    async function splitWithPick(view, isPick) {
         const windowId = view.vivaldiWindowId;
         const sourceId = tabs.getActivePage(windowId)?.id;
         if (sourceId === undefined) return;
 
-        const pickedId = await pickTab(view, sourceId);
+        const pickedId = await pickTab(view, sourceId, isPick);
         if (pickedId === undefined) return;
         let picked = await waitForPage(windowId, pickedId);
         const source = tabs.getPageInWindow(windowId, sourceId);
@@ -133,17 +141,36 @@
         else await addToTiling(target, list(windowId, [picked]), source, "right");
     }
 
-    // The windows with a split in progress.
-    const splitting = new Set();
+    // The windows whose Quick Commands is being watched for a pick.
+    const watching = new Set();
+
+    // Splits with the next pick matching `isPick`. Call it right before opening
+    // Quick Commands. Returns whether it's watching: not when Quick Commands is
+    // already open, or when a split is still in progress.
+    function watchPick(windowId, isPick) {
+        if (watching.has(windowId)) return false;
+        const view = views().find((v) => v.vivaldiWindowId === windowId);
+        if (view === undefined || hasQuickCommands(view)) return false;
+        watching.add(windowId);
+        splitWithPick(view, isPick)
+            .catch((error) => console.error("[split] failed:", error))
+            .finally(() => watching.delete(windowId));
+        return true;
+    }
+
+    // Everything that opens Quick Commands calls this method.
+    const showQuickCommand = dialogs.showQuickCommand;
+    dialogs.showQuickCommand = function (...args) {
+        try {
+            watchPick(args[0], isControlEnter);
+        } catch (error) {
+            console.error("[split] ⌃↵ is off for this Quick Commands:", error);
+        }
+        return showQuickCommand.apply(this, args);
+    };
 
     function openInSplit(windowId) {
-        if (splitting.has(windowId)) return;
-        const view = views().find((v) => v.vivaldiWindowId === windowId);
-        if (view === undefined || hasQuickCommands(view)) return;
-        splitting.add(windowId);
-        split(view)
-            .catch((error) => console.error("[split] failed:", error))
-            .finally(() => splitting.delete(windowId));
+        if (watchPick(windowId, isAnyPick)) showQuickCommand.call(dialogs, windowId);
     }
 
     // Activates the pane `step` panes after the active one.
