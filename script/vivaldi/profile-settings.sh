@@ -45,17 +45,11 @@ SETTINGS='[
   "spellcheck.dictionaries"
 ]'
 
-# Values inside synced settings that every profile always gets, whatever it
-# holds now: window state Vivaldi saves as a setting when it's toggled for a
-# moment. A profile's own value never counts as a change, and resetting it is
-# written without being listed.
-PINNED='{
-  "vivaldi.panels.window_defaults.barVisible": false
-}'
-
 # Values inside synced settings that each profile keeps for itself: they never
-# count as a change and are never copied. A * matches any key or index.
+# count as a change and are never copied. They're state Vivaldi saves among the
+# settings, such as whether the panel is open. A * matches any key or index.
 IGNORED='[
+  "vivaldi.panels.window_defaults",
   "vivaldi.layouts.saved.*.timestamp",
   "vivaldi.address_bar.show_search_suggestions_warning"
 ]'
@@ -92,17 +86,9 @@ show() {
 # Input: {profiles, snapshot (or null), from (or null), prefer (or null)}.
 # Output: [{setting, outcome: "synced" | "copy" | "conflict", ...}], where
 # each copy target and conflicting profile lists its changes: [{path, from, to}],
-# and each copy target the value written to it (its IGNORED values kept). A copy
-# target's changes leave out PINNED values being reset: they're written unlisted.
-# Values are compared normalized: PINNED values set, IGNORED values removed.
+# and each copy target the value written to it (its IGNORED values kept).
+# Values are compared normalized: with IGNORED values removed.
 PLAN='
-  # Sets the PINNED values that lie inside setting $s (unless it is unset).
-  def pin($s):
-    if . == null then .
-    else reduce ($pinned | to_entries[] | select(.key | startswith($s + "."))) as $p
-           (.; setpath($p.key | ltrimstr($s + ".") | split("."); $p.value))
-    end;
-
   # The paths inside this value of setting $s that match an IGNORED pattern.
   def ignored_paths($s):
     [$ignored[] | select(startswith($s + ".")) | ltrimstr($s + ".") | split(".")] as $patterns
@@ -113,7 +99,7 @@ PLAN='
        | $p];
 
   def normalize($s):
-    if . == null then . else pin($s) | delpaths(ignored_paths($s)) end;
+    if . == null then . else delpaths(ignored_paths($s)) end;
 
   # This value of setting $s with the IGNORED values of $own put back.
   def keep_own($s; $own):
@@ -121,11 +107,6 @@ PLAN='
     else reduce ($own | ignored_paths($s))[] as $p
            (.; if (try getpath($p[:-1]) catch null) != null then setpath($p; $own | getpath($p)) else . end)
     end;
-
-  # Whether this change {path} of setting $s lies at or inside a PINNED value.
-  def pinned_change($s):
-    ($s + (if .path == "" then "" else "." + .path end)) as $p
-    | any($pinned | keys[]; $p == . or ($p | startswith(. + ".")));
 
   # The leaf values that differ between $from and $to, as [{path, from, to}].
   def changes($from; $to):
@@ -173,8 +154,7 @@ PLAN='
              {setting: $s, outcome: "copy", value: $decision.value,
               source: $decision.source,
               targets: ($targets | map(.own as $own | ($decision.value | keep_own($s; $own)) as $written
-                                       | {name, dir, value: $written,
-                                          changes: (changes(.own; $written) | map(select(pinned_change($s) | not)))}))}
+                                       | {name, dir, value: $written, changes: changes(.own; $written)}))}
            end
        end]
 '
@@ -245,12 +225,10 @@ sync() {
     '{profiles: $profiles, snapshot: $snapshot,
       from: (if $from == "" then null else $from end),
       prefer: (if $prefer == "" then null else $prefer end)}' |
-    jq -c --argjson pinned "$PINNED" --argjson ignored "$IGNORED" "$PLAN" --jsonargs "$SETTINGS")
+    jq -c --argjson ignored "$IGNORED" "$PLAN" --jsonargs "$SETTINGS")
 
   jq -r "$SHOW_CHANGES"'
     .[] | select(.outcome == "copy")
-    | .targets |= map(select(.changes != []))
-    | select(.targets != [])
     | "\(.setting): \(if .source == [] then "last sync" else .source | join(", ") end)"
       + " -> \(.targets | map(.name) | join(", "))",
       (.targets | show_changes)' <<<"$plan"
@@ -264,8 +242,7 @@ sync() {
     die "nothing written: rerun with --prefer NAME to pick the winning profile"
   fi
 
-  if jq -e 'all(.outcome == "synced" or (.outcome == "copy" and all(.targets[]; .changes == [])))' \
-    <<<"$plan" >/dev/null; then
+  if jq -e 'all(.outcome == "synced")' <<<"$plan" >/dev/null; then
     echo "All profiles are in sync."
   fi
   $dry_run && return

@@ -12,8 +12,7 @@ script/vivaldi/profile-settings.sh sync
 A setting changed in one profile is copied to the others. Lists in the script:
 
 - `SETTINGS`: what is synced.
-- `PINNED`: values every profile always gets (`barVisible: false`).
-- `IGNORED`: values each profile keeps for itself (layout timestamps, counters).
+- `IGNORED`: values each profile keeps for itself (whether the panel is open, layout timestamps, counters).
 
 ## CSS
 
@@ -45,6 +44,7 @@ JS mods for Vivaldi's UI, loaded by its pages inside the app. Each folder in `mo
     - "Open in Split" shows Quick Commands and does the same with a plain ↵.
     - "Focus Next Split Pane" and "Focus Previous Split Pane".
     - "Toggle Split Direction" switches between panes side by side and stacked.
+  - `panel.js`: showing the UI always shows the panel too.
   - `_vivaldi.js`: access to Vivaldi's internals, shared by the mods above. Loads first, by its name.
 
 ```sh
