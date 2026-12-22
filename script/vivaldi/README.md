@@ -19,7 +19,7 @@ A setting changed in one profile is copied to the others. Lists in the script:
 
 CSS for Vivaldi's UI, loaded by Vivaldi itself from `css/`, so updates don't affect it.
 
-- `theme.css`: an Arc-like gradient as the window background, translucent tabs and address field, roomier tabs.
+- `theme.css`: an Arc-like gradient as the window and Quick Commands background, translucent tabs and address field, roomier tabs.
 
 Setup:
 

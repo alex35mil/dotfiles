@@ -4,10 +4,10 @@
  * so this needs !important. With the UI hidden, it's the frame around the page.
  */
 #browser {
-  /* Arc's frame: a near-neutral dark grey, faintly purple along the top. */
+  /* Like Arc's frame, with more color: purple at the top, into a dark indigo. */
   --windowBackground:
-    linear-gradient(to bottom, #261f2e 0%, transparent 35%),
-    #1d1e23;
+    linear-gradient(to bottom, #302142 0%, transparent 60%),
+    #1c1b28;
   background: var(--windowBackground) !important;
   background-attachment: fixed !important;
 }
@@ -49,6 +49,8 @@
  */
 #browser {
   --controlRadius: 4px;
+  /* The active tab and the selected Quick Commands row. */
+  --activeItemBackground: rgb(255 255 255 / 0.12);
 }
 #browser .tabbar-wrapper {
   --currentRadius: var(--controlRadius);
@@ -57,7 +59,7 @@
   background-color: transparent !important;
 }
 #browser .tab-position .tab.active {
-  background-color: rgb(255 255 255 / 0.12) !important;
+  background-color: var(--activeItemBackground) !important;
   color: var(--colorFg) !important;
 }
 #browser .tab-position .tab:not(.active):hover {
@@ -88,4 +90,66 @@
 }
 #browser .UrlBar-AddressField:focus-within {
   background-color: rgb(255 255 255 / 0.12) !important;
+}
+
+/*
+ * Quick Commands: a quieter version of the window's gradient. Vivaldi paints
+ * the box, the results list and the autocomplete hint (an input behind the
+ * search field) separately: only the box is painted here, so the gradient runs
+ * through the whole picker.
+ */
+#browser #modal-bg.qc-modal .modal-wrapper {
+  background:
+    linear-gradient(to bottom, #252030 0%, transparent 60%),
+    #1c1b24;
+}
+#browser .quick-command-container .quick-commands,
+#browser .quick-command-container .quick-command-search,
+#browser .quick-command-container .quick-command-search-hint {
+  background: transparent !important;
+}
+
+/*
+ * The divider under the search field: Vivaldi draws it as the bottom border of
+ * both inputs, which can't be inset. Draw it as a background instead, inset by
+ * the section headers' left padding.
+ */
+#browser .quick-command-container .quick-command-search,
+#browser .quick-command-container .quick-command-search-hint {
+  border-bottom-color: transparent;
+}
+#browser .quick-command-container .quick-command-search {
+  background: linear-gradient(var(--colorBgDark), var(--colorBgDark)) center bottom / calc(100% - 24px) 1px no-repeat !important;
+}
+
+/*
+ * Quick Commands' selected row: a pill like the active tab, instead of an edge
+ * to edge fill in the theme's highlight color. All rows are inset by 6px, taken
+ * from their left padding (36px in Vivaldi), so the text stays aligned with the
+ * search field. Section headers get the same inset on the right, to keep their
+ * counts aligned with the rows' close buttons.
+ */
+#browser .quick-command-container .quick-commands .quick-command {
+  margin: 0 6px;
+  padding: 0 6px 0 30px;
+  border-radius: var(--controlRadius);
+}
+#browser .quick-command-container .quick-commands .quick-command-sectionheader {
+  padding-right: 12px;
+}
+#browser .quick-command-container .quick-commands .quick-command[data-selected] {
+  background-color: var(--activeItemBackground) !important;
+  color: var(--colorFg) !important;
+}
+/* Details Vivaldi colors to match its highlight: back to their usual colors. */
+#browser .quick-command-container .quick-command[data-selected] .quick-command-timestamp {
+  background-color: var(--colorFgFadedMore) !important;
+  color: var(--colorBg) !important;
+}
+#browser .quick-command-container .quick-command[data-selected] .item-count {
+  background-color: var(--activeItemBackground) !important;
+  color: var(--colorFg) !important;
+}
+#browser .quick-command-container .quick-command[data-selected] .quick-command-attachment {
+  fill: var(--colorFgFaded) !important;
 }
