@@ -93,6 +93,15 @@
 }
 
 /*
+ * Profile button: centered above the icons of the panel on the right. Vivaldi
+ * pads both ends of the top bar by 12px when it holds the window buttons, which
+ * pushes the button, the bar's last item, 12px left of them.
+ */
+#browser.mac .toolbar-visible:has(.window-buttongroup.on-mainbar) {
+  padding-right: 0 !important;
+}
+
+/*
  * Quick Commands: a quieter version of the window's gradient. Vivaldi paints
  * the box, the results list and the autocomplete hint (an input behind the
  * search field) separately: only the box is painted here, so the gradient runs
