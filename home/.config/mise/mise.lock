@@ -115,14 +115,15 @@ backend = "cargo:cargo-machete"
 specifiers = ["0.9.2"]
 
 [[tools.claude-code]]
-version = "2.1.341"
+version = "2.1.354"
 backend = "aqua:anthropics/claude-code"
-specifiers = ["2.1.341"]
+specifiers = ["2.1.354"]
 
 [tools.claude-code."platforms.macos-arm64"]
-checksum = "sha256:9a5058c7230d88e2fcfa19626412f52a3b678d59d8fbeff67a7b0984739544ee"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.341/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/856634957"
+checksum = "sha256:7898dccb2ed6048fa1b19dda86ade112aa1d39634ec89a5011e0ff6e928706a0"
+checksum_source = "mise-versions"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.354/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/917137746"
 
 [[tools."conda:btop"]]
 version = "1.4.7"
@@ -537,10 +538,10 @@ backend = "npm:@agentclientprotocol/codex-acp"
 specifiers = ["2.1.1"]
 
 [[tools."npm:@earendil-works/pi-coding-agent"]]
-version = "1.10.0"
-aube = { path = "locks/npm-earendil-works-pi-coding-agent/1.10.0", digest = "sha256:5a1cd01e03941606574381b85c87e71c24e826d8edab1001ce3b87fb095c7732" }
+version = "1.11.0"
+aube = { path = "locks/npm-earendil-works-pi-coding-agent/1.11.0", digest = "sha256:c93892fd69bffbad700c35f47821a73e0e926b96426dc1e3ae8a78db2c511d8f" }
 backend = "npm:@earendil-works/pi-coding-agent"
-specifiers = ["1.10.0"]
+specifiers = ["1.11.0"]
 
 [[tools."npm:@playwright/mcp"]]
 version = "0.0.83"

@@ -41,7 +41,7 @@ NVPi = {
         debug = true,
         expand_startup_details = false,
         models = {
-            { match = "claude-opus-5-5", exact = true },
+            { match = "claude-opus-5-6", exact = true },
         },
         process = {
             kind = "attached",

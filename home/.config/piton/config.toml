@@ -12,7 +12,7 @@ openai = {
 }
 
 anthropic = {
-    main = "claude-code/claude-opus-5-5:high",
+    main = "claude-code/claude-opus-5-6:high",
     reviewer = "@main",
     titles = "claude-code/claude-haiku-5-5:off",
 }
