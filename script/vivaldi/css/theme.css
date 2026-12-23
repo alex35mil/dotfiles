@@ -91,6 +91,11 @@
 #browser .UrlBar-AddressField:focus-within {
   background-color: rgb(255 255 255 / 0.12) !important;
 }
+/* With the UI hidden, it floats over the page, so it can't be see-through. */
+#app .address-top-off .UrlBar-AddressField,
+#app .address-bottom-off .UrlBar-AddressField {
+  background-color: #2b2a37 !important;
+}
 
 /*
  * Profile button: centered above the icons of the panel on the right. Vivaldi
