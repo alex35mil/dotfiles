@@ -202,7 +202,7 @@
         );
     }
 
-    addCommands([
+    addCommands("Tab", [
         {
             name: "COMMAND_MODS_OPEN_IN_SPLIT",
             guid: "58c45a5d-c295-4a14-82c6-7ac3437cd017",

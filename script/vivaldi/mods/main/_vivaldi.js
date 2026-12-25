@@ -27,6 +27,12 @@
         return findExport(definition, (e) => typeof e?.[name] === "function");
     }
 
+    // Sections of Settings > Keyboard, by the name shown there.
+    const COMMAND_CATEGORIES = {
+        Tab: "CATEGORY_COMMAND_TAB_ACTION",
+        Window: "CATEGORY_COMMAND_APPLICATION",
+    };
+
     window.modsVivaldi = {
         chrome,
 
@@ -41,10 +47,11 @@
         },
 
         // Adds commands to Vivaldi's own, so they get their shortcuts in
-        // Settings > Keyboard > Tab, and can be used in command chains. Each is
-        // {name, guid, label, run(windowId)}. Shortcuts are saved by `name`,
-        // and chains refer to `guid`: don't change them.
-        addCommands(commands) {
+        // Settings > Keyboard, under `section` (a key of COMMAND_CATEGORIES), and
+        // can be used in command chains. Each is {name, guid, label,
+        // run(windowId)}. Shortcuts are saved by `name`, and chains refer to
+        // `guid`: don't change them.
+        addCommands(section, commands) {
             const known = "COMMAND_DISBAND_TILE_GROUP";
             const list = findExport(
                 new RegExp(`name:"${known}",action:`),
@@ -60,7 +67,7 @@
                     guid,
                     label,
                     labelEnglish: label,
-                    category: "CATEGORY_COMMAND_TAB_ACTION",
+                    category: COMMAND_CATEGORIES[section],
                     action: ({ windowId }) => run(windowId),
                     isEnabled: () => true,
                     isVisible: () => true,

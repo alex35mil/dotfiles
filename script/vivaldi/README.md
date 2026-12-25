@@ -46,6 +46,7 @@ JS mods for Vivaldi's UI, loaded by its pages inside the app. Each folder in `mo
     - "Toggle Split Direction" switches between panes side by side and stacked.
   - `panel.js`: showing the UI always shows the panel too.
   - `private-windows.js`: private windows open with the UI hidden.
+  - `quit.js`: adds the "Quit with Confirmation" command (Settings → Keyboard → Window), which asks in a dialog. To use it for ⌘Q, unassign ⌘Q from Vivaldi's own quit command.
   - `_vivaldi.js`: access to Vivaldi's internals, shared by the mods above. Loads first, by its name.
 
 ```sh
