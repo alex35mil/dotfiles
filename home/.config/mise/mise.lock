@@ -91,13 +91,13 @@ url = "https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.co
 checksum = "sha256:da867f5092eb0cb746d353694f0098031fd9817a4ce7d5743121209ae0f406ca"
 
 [[tools.1password]]
-version = "2.34.1"
+version = "2.44.0"
 backend = "aqua:1password/cli"
-specifiers = ["2.34.1"]
+specifiers = ["2.44.0"]
 
 [tools.1password."platforms.macos-arm64"]
-checksum = "sha256:101b54dd194fbb6c63276b84f5eee1968be3558e2212519d9f5e26ab24a4ad05"
-url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.34.1/op_darwin_arm64_v2.34.1.zip"
+checksum = "blake3:10bc17fca869deb7d0d54f0f1c67e222351cbc6d1390443823633442ece961b7"
+url = "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_darwin_arm64_v2.44.0.zip"
 
 [[tools.bat]]
 version = "0.26.1"
